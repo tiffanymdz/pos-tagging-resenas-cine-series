@@ -1,241 +1,408 @@
-<div align="center">
+========================================================================================
+                             USO DE INTELIGENCIA ARTIFICIAL                             
+                              Análisis de reseñas de cine                               
+                       Proyecto académico · Diplomado en Big Data                       
+========================================================================================
 
-# USO DE INTELIGENCIA ARTIFICIAL
+  Herramienta: Claude (Anthropic), mediante chat · En el chatbot Butaca también se usó
+      ChatGPT
+  Equipo: Mariel Rodríguez · Tiffany Méndez · Felipe Artavia
+  Ámbitos de uso: Datos y muestreo · POS tagging · Métricas · Depuración · RAG y EDA ·
+      Fine-tuning · Chatbot Butaca
 
-**Análisis de reseñas de cine y series**
-Proyecto académico · Diplomado en Big Data
+========================================================================================
+1. RESUMEN EJECUTIVO
+========================================================================================
 
-</div>
+El uso de la inteligencia artificial fue de gran ayuda para el desarrollo de nuestro
+proyecto, ya que nos permitió profundizar un poco más en el tema, orientarnos en la
+asignación de etiquetas, comprender mejor las comparaciones realizadas y elegir los
+gráficos más adecuados para representar e interpretar los resultados. Además, nos sirvió
+como una herramienta de apoyo para resolver dudas y guiarnos durante el proceso de
+desarrollo del proyecto.
 
-| | |
-|---|---|
-| **Herramienta** | Claude (Anthropic), mediante chat · En el chatbot Butaca también se usó ChatGPT |
-| **Equipo** | Mariel Rodríguez · Tiffany Méndez · Felipe Artavia |
-| **Ámbitos de uso** | Datos y muestreo · POS tagging · Métricas · Depuración · RAG y EDA · Fine-tuning · Chatbot Butaca |
+    | En todos los casos, la IA propuso código o explicaciones y nosotros ejecutamos
+    | todo, paso a paso, revisando la salida antes de seguir.
 
----
+========================================================================================
+2. ALCANCE DEL TRABAJO
+========================================================================================
 
-## 1. Resumen ejecutivo
+  * Datos y muestreo
+      Apoyo de la IA: Análisis del CSV limpio (traducciones que parecían cortadas,
+        oraciones pegadas sin espacio) y diseño del muestreo.
+      Responsable de la ejecución: Equipo
 
-El uso de la inteligencia artificial fue de gran ayuda para el desarrollo de nuestro proyecto, ya que nos permitió profundizar un poco más en el tema, orientarnos en la asignación de etiquetas, comprender mejor las comparaciones realizadas y elegir los gráficos más adecuados para representar e interpretar los resultados. Además, nos sirvió como una herramienta de apoyo para resolver dudas y guiarnos durante el proceso de desarrollo del proyecto.
+  * POS tagging
+      Apoyo de la IA: Adaptación de la demostración del profe, que estaba en inglés, a
+        español con spaCy (es_core_news_md) y con un etiquetador de NLTK entrenado con
+        cess_esp.
+      Responsable de la ejecución: Equipo
 
-> **En todos los casos, la IA propuso código o explicaciones y nosotros ejecutamos todo, paso a paso, revisando la salida antes de seguir.**
+  * Métricas (ejes B y C)
+      Apoyo de la IA: Índice de negación, índice de adverbios de intensidad, cálculo de
+        métricas y gráficos, y el archivo src/metrics.py.
+      Responsable de la ejecución: Equipo
 
-## 2. Alcance del trabajo
+  * Depuración
+      Apoyo de la IA: ModuleNotFoundError, NameError, límite de tamaño de archivos en
+        GitHub y problemas de rutas.
+      Responsable de la ejecución: Equipo
 
-| Ámbito | Apoyo de la IA | Responsable de la ejecución |
-|---|---|---|
-| **Datos y muestreo** | Análisis del CSV limpio (traducciones que parecían cortadas, oraciones pegadas sin espacio) y diseño del muestreo. | Equipo |
-| **POS tagging** | Adaptación de la demostración del profe, que estaba en inglés, a español con spaCy (`es_core_news_md`) y con un etiquetador de NLTK entrenado con `cess_esp`. | Equipo |
-| **Métricas (ejes B y C)** | Índice de negación, índice de adverbios de intensidad, cálculo de métricas y gráficos, y el archivo `src/metrics.py`. | Equipo |
-| **Depuración** | `ModuleNotFoundError`, `NameError`, límite de tamaño de archivos en GitHub y problemas de rutas. | Equipo |
-| **RAG y EDA** | Corrección de errores en ejercicios, generación de preguntas de evaluación para el RAG y explicación de partes que no se entendían en un principio. | Equipo |
-| **Chatbot Butaca** | Orientación sobre la arquitectura e integración de los componentes, revisión del sistema RAG y de las restricciones del modelo generativo, resolución de errores (dependencias, Ollama y Jupyter), mejoras de interfaz, diseño de escenarios de evaluación y apoyo en documentación. | Equipo |
-| **Fine-tuning del clasificador** | Guía para ejecutar el cuaderno en Google Colab (conexión, GPU T4 y carga de archivos), diagnóstico de una celda de entrenamiento que se detenía, revisión de los entregables (modelo, matrices de confusión, comparación de modelos y `metricas.json`) y borrador de la sección de interpretación y limitaciones. | Equipo |
+  * RAG y EDA
+      Apoyo de la IA: Corrección de errores en ejercicios, generación de preguntas de
+        evaluación para el RAG y explicación de partes que no se entendían en un
+        principio.
+      Responsable de la ejecución: Equipo
 
-Además, nos encargamos de desarrollar el proyecto, trabajar con los datos, ejecutar y revisar los resultados, analizar las etiquetas y realizar los ajustes necesarios. También subimos el cuaderno y los resultados al repositorio de GitHub.
+  * Chatbot Butaca
+      Apoyo de la IA: Orientación sobre la arquitectura e integración de los
+        componentes, revisión del sistema RAG y de las restricciones del modelo
+        generativo, resolución de errores (dependencias, Ollama y Jupyter), mejoras de
+        interfaz, diseño de escenarios de evaluación y apoyo en documentación.
+      Responsable de la ejecución: Equipo
 
-## 3. Resultado destacado: fine-tuning del clasificador (Persona 2)
+  * Fine-tuning del clasificador
+      Apoyo de la IA: Guía para ejecutar el cuaderno en Google Colab (conexión, GPU T4 y
+        carga de archivos), diagnóstico de una celda de entrenamiento que se detenía,
+        revisión de los entregables (modelo, matrices de confusión, comparación de
+        modelos y metricas.json) y borrador de la sección de interpretación y
+        limitaciones.
+      Responsable de la ejecución: Equipo
 
-Modelo: `dccuchile/distilbert-base-spanish-uncased` · Tarea: polaridad de la reseña (`negativa`, `intermedia`, `positiva`)
+Además, nos encargamos de desarrollar el proyecto, trabajar con los datos, ejecutar y
+revisar los resultados, analizar las etiquetas y realizar los ajustes necesarios.
+También subimos el cuaderno y los resultados al repositorio de GitHub.
 
-| Modelo (conjunto de prueba) | Accuracy | F1 macro |
-|---|:---:|:---:|
-| Zero-Shot NLI | 0.625 | 0.566 |
-| TF-IDF + Regresión Logística (Proyecto 2) | 0.723 | 0.649 |
-| **DistilBETO fine-tuned** | **0.788** | **0.696** |
+========================================================================================
+3. RESULTADO DESTACADO: FINE-TUNING DEL CLASIFICADOR (PERSONA 2)
+========================================================================================
 
-El modelo entrenado (unos 270 MB) no se sube a GitHub por su tamaño y se comparte por Google Drive.
+Modelo: dccuchile/distilbert-base-spanish-uncased · Tarea: polaridad de la reseña
+(negativa, intermedia, positiva)
 
-## 4. Ejemplos de prompts utilizados
+  * Zero-Shot NLI
+      Accuracy: 0.625
+      F1 macro: 0.566
 
-**4.1 Detección de un problema en los datos**
+  * TF-IDF + Regresión Logística (Proyecto 2)
+      Accuracy: 0.723
+      F1 macro: 0.649
 
-> Tengo una consulta sobre el archivo CSV después del proceso de limpieza de datos. He notado que algunas reseñas escritas en español parecen estar incompletas o cortadas, ya que ciertas frases terminan de forma repentina o no tienen sentido completo.
->
-> Ayúdame a investigar este problema en el conjunto de datos.
+  * DistilBETO fine-tuned
+      Accuracy: 0.788
+      F1 macro: 0.696
 
-*Resultado:* comparó las traducciones con el original en inglés. Las reseñas que yo veía cortadas estaban completas y era Excel recortando la vista, pero encontró oraciones pegadas sin espacio (por ejemplo, "corazón.Ver") en 3.031 reseñas, y propuso una expresión regular para corregirlas.
+El modelo entrenado (unos 270 MB) no se sube a GitHub por su tamaño y se comparte por
+Google Drive.
 
-**4.2 Cómo asegurarme de un resultado**
+========================================================================================
+4. EJEMPLOS DE PROMPTS UTILIZADOS
+========================================================================================
 
-> Necesito verificar la calidad de las traducciones de las reseñas de mi archivo CSV limpio. ¿Cómo puedo asegurarme de que las traducciones al español estén completas y que no existan reseñas cortadas, incompletas o que hayan perdido parte de su contenido durante el proceso de traducción o limpieza?
+4.1 Detección de un problema en los datos
 
-**4.3 Tamaño del corpus y diseño del muestreo**
+    | Tengo una consulta sobre el archivo CSV después del proceso de limpieza de datos.
+    | He notado que algunas reseñas escritas en español parecen estar incompletas o
+    | cortadas, ya que ciertas frases terminan de forma repentina o no tienen sentido
+    | completo.
+    | Ayúdame a investigar este problema en el conjunto de datos.
 
-> Necesito construir un corpus de 6.000 reseñas para mi proyecto de análisis de texto. Ayúdame a verificar que el archivo CSV limpio cumpla con este requisito y que la selección de las reseñas respete el diseño del muestreo establecido.
->
-> El muestreo se organiza de la siguiente manera:
->
-> - 5 géneros cinematográficos × 2 períodos, para un total de 10 grupos o celdas de muestras.
-> - Una cuota objetivo de 640 reseñas por celda, según el diseño propuesto. Verifica esta cuota, ya que 640 × 10 equivale a 6.400 reseñas y no a 6.000. Propón una distribución coherente que permita alcanzar exactamente las 6.000 reseñas sin alterar los criterios del proyecto.
+Resultado: comparó las traducciones con el original en inglés. Las reseñas que yo veía
+cortadas estaban completas y era Excel recortando la vista, pero encontró oraciones
+pegadas sin espacio (por ejemplo, "corazón.Ver") en 3.031 reseñas, y propuso una
+expresión regular para corregirlas.
 
-**4.4 Ejecución del fine-tuning en Colab**
+4.2 Cómo asegurarme de un resultado
 
-> Explícame paso a paso cómo conectar Colab, activar la GPU y subir los archivos que necesita el cuaderno.
+    | Necesito verificar la calidad de las traducciones de las reseñas de mi archivo CSV
+    | limpio. ¿Cómo puedo asegurarme de que las traducciones al español estén completas
+    | y que no existan reseñas cortadas, incompletas o que hayan perdido parte de su
+    | contenido durante el proceso de traducción o limpieza?
 
-**4.5 Diagnóstico durante el entrenamiento**
+4.3 Tamaño del corpus y diseño del muestreo
 
-> La celda del entrenamiento se detiene a los pocos segundos y no muestra la tabla de épocas. ¿Qué puede estar pasando?
+    | Necesito construir un corpus de 6.000 reseñas para mi proyecto de análisis de
+    | texto. Ayúdame a verificar que el archivo CSV limpio cumpla con este requisito y
+    | que la selección de las reseñas respete el diseño del muestreo establecido.
+    | El muestreo se organiza de la siguiente manera:
+    | - 5 géneros cinematográficos × 2 períodos, para un total de 10 grupos o celdas de
+    | muestras. - Una cuota objetivo de 640 reseñas por celda, según el diseño
+    | propuesto. Verifica esta cuota, ya que 640 × 10 equivale a 6.400 reseñas y no a
+    | 6.000. Propón una distribución coherente que permita alcanzar exactamente las
+    | 6.000 reseñas sin alterar los criterios del proyecto.
 
-*Resultado:* indicó cómo reconocer que la celda no había terminado (corchete vacío en lugar de un número), cómo volver a ejecutarla y cómo buscar el mensaje de error al final de la salida.
+4.4 Ejecución del fine-tuning en Colab
 
-**4.6 Revisión de los entregables**
+    | Explícame paso a paso cómo conectar Colab, activar la GPU y subir los archivos que
+    | necesita el cuaderno.
 
-> Revisa si el zip de entregables está completo antes de enviarlo.
+4.5 Diagnóstico durante el entrenamiento
 
-## 5. Reflexión sobre el aprendizaje
+    | La celda del entrenamiento se detiene a los pocos segundos y no muestra la tabla
+    | de épocas. ¿Qué puede estar pasando?
 
-La IA me ayudó a avanzar en las partes que no dominaba del todo: cómo muestrear de forma estratificada con semilla fija, cómo traducir un corpus largo en Colab guardando el avance, y cómo comparar dos grupos con una prueba estadística. Lo más importante que aprendí es que la salida de la IA hay que verificarla. Usé la IA como apoyo y no como sustituto, sí me sirvió para tener más ideas y complementar con lo que ya tenía. Ya que había algunas cosas que no quedaban del todo claras y la IA me ayudó a que quedara más claro.
+Resultado: indicó cómo reconocer que la celda no había terminado (corchete vacío en
+lugar de un número), cómo volver a ejecutarla y cómo buscar el mensaje de error al final
+de la salida.
 
-La IA me ayudó sobre todo a entender el porqué de cada paso, no solo a obtener código: por qué NLTK necesita entrenarse para español, por qué hay que etiquetar los mismos tokens que spaCy para poder comparar, y por qué las métricas se calculan sin puntuación y por cada 100 tokens. Trabajar paso a paso, corriendo por cada celda, me permitió encontrar errores concretos, como el modelo equivocado o una columna mal elegida.
+4.6 Revisión de los entregables
 
-En el fine-tuning, la IA me ayudó a entender qué significan los avisos *UNEXPECTED* y *MISSING* al cargar el modelo, por qué conviene usar el F1 macro cuando las clases están desbalanceadas y por qué la clase `intermedia` es la más difícil de clasificar. También aprendí a reconocer cuándo una celda no terminó de ejecutarse y a ejecutarla de nuevo.
+    | Revisa si el zip de entregables está completo antes de enviarlo.
 
-## 6. Modificaciones al código y al análisis
+========================================================================================
+5. REFLEXIÓN SOBRE EL APRENDIZAJE
+========================================================================================
 
-**Presentación y datos**
+La IA me ayudó a avanzar en las partes que no dominaba del todo: cómo muestrear de forma
+estratificada con semilla fija, cómo traducir un corpus largo en Colab guardando el
+avance, y cómo comparar dos grupos con una prueba estadística. Lo más importante que
+aprendí es que la salida de la IA hay que verificarla. Usé la IA como apoyo y no como
+sustituto, sí me sirvió para tener más ideas y complementar con lo que ya tenía. Ya que
+había algunas cosas que no quedaban del todo claras y la IA me ayudó a que quedara más
+claro.
 
-- Pedí quitar la notación científica de los valores y reordenar la tabla de longitud de reseñas, que tenía celdas vacías en la primera fila.
-- Decidí eliminar las reseñas cortadas del corpus en lugar de volver a traducirlas.
+La IA me ayudó sobre todo a entender el porqué de cada paso, no solo a obtener código:
+por qué NLTK necesita entrenarse para español, por qué hay que etiquetar los mismos
+tokens que spaCy para poder comparar, y por qué las métricas se calculan sin puntuación
+y por cada 100 tokens. Trabajar paso a paso, corriendo por cada celda, me permitió
+encontrar errores concretos, como el modelo equivocado o una columna mal elegida.
 
-**POS tagging y métricas**
+En el fine-tuning, la IA me ayudó a entender qué significan los avisos UNEXPECTED y
+MISSING al cargar el modelo, por qué conviene usar el F1 macro cuando las clases están
+desbalanceadas y por qué la clase intermedia es la más difícil de clasificar. También
+aprendí a reconocer cuándo una celda no terminó de ejecutarse y a ejecutarla de nuevo.
 
-- Reemplacé la demostración del profe (en inglés, con `en_core_web_sm` y el `pos_tag` de NLTK) por un flujo en español con `es_core_news_md` y un etiquetador entrenado con `cess_esp`.
-- Etiqueté con NLTK oración por oración, y no toda la lista de tokens de una vez como indica la guía, para que el contexto del bigrama no pase de una oración a otra. La IA propuso este cambio y yo lo apliqué.
-- Guardé el resultado como `pos_analysis.csv.gz` porque GitHub no permite subir por la web archivos de más de 25 MB.
-- Reorganicé mis cuadernos: quité celdas repetidas, ajusté las rutas a la carpeta `data/` y pasé las funciones de métricas a `src/metrics.py`.
+========================================================================================
+6. MODIFICACIONES AL CÓDIGO Y AL ANÁLISIS
+========================================================================================
 
-**Fine-tuning**
+Presentación y datos
 
-- Ejecuté el entrenamiento con el corpus completo, obtuve las métricas y las matrices de confusión, y comparé el modelo contra Zero-Shot y TF-IDF.
-- Verifiqué que el entrenamiento terminara bien y que los entregables estuvieran completos.
-- Contrasté las cifras de la interpretación con `metricas.json` y las matrices de confusión.
+  - Pedí quitar la notación científica de los valores y reordenar la tabla de longitud
+    de reseñas, que tenía celdas vacías en la primera fila.
+  - Decidí eliminar las reseñas cortadas del corpus en lugar de volver a traducirlas.
 
-## 7. Verificación de resultados
+POS tagging y métricas
 
-- Comprobé que `src/metrics.py` da los mismos números que el cálculo del cuaderno.
-- Revisé a mano ocho reseñas que parecían cortadas.
-- Contrasté la interpretación del fine-tuning con `metricas.json` y las matrices de confusión.
+  - Reemplacé la demostración del profe (en inglés, con en_core_web_sm y el pos_tag de
+    NLTK) por un flujo en español con es_core_news_md y un etiquetador entrenado con
+    cess_esp.
+  - Etiqueté con NLTK oración por oración, y no toda la lista de tokens de una vez como
+    indica la guía, para que el contexto del bigrama no pase de una oración a otra. La
+    IA propuso este cambio y yo lo apliqué.
+  - Guardé el resultado como pos_analysis.csv.gz porque GitHub no permite subir por la
+    web archivos de más de 25 MB.
+  - Reorganicé mis cuadernos: quité celdas repetidas, ajusté las rutas a la carpeta
+    data/ y pasé las funciones de métricas a src/metrics.py.
 
-## 8. Proyecto 3 · Persona 1: RAG y EDA
+Fine-tuning
 
-### 8.1 Herramientas utilizadas
+  - Ejecuté el entrenamiento con el corpus completo, obtuve las métricas y las matrices
+    de confusión, y comparé el modelo contra Zero-Shot y TF-IDF.
+  - Verifiqué que el entrenamiento terminara bien y que los entregables estuvieran
+    completos.
+  - Contrasté las cifras de la interpretación con metricas.json y las matrices de
+    confusión.
+
+========================================================================================
+7. VERIFICACIÓN DE RESULTADOS
+========================================================================================
+
+  - Comprobé que src/metrics.py da los mismos números que el cálculo del cuaderno.
+  - Revisé a mano ocho reseñas que parecían cortadas.
+  - Contrasté la interpretación del fine-tuning con metricas.json y las matrices de
+    confusión.
+
+========================================================================================
+8. PROYECTO 3 · PERSONA 1: RAG Y EDA
+========================================================================================
+
+8.1 Herramientas utilizadas
+---------------------------
 
 Claude (Anthropic)
 
-### 8.2 Áreas de uso
+8.2 Áreas de uso
+----------------
 
-- Se utilizó para corregir errores en algunos de los ejercicios.
-- Para generación de preguntas para el RAG.
-- Para ayudar a comprender partes que no se entendían en un principio.
+  - Se utilizó para corregir errores en algunos de los ejercicios.
+  - Para generación de preguntas para el RAG.
+  - Para ayudar a comprender partes que no se entendían en un principio.
 
-### 8.3 Prompts representativos
+8.3 Prompts representativos
+---------------------------
 
-> Mi RAG ya recupera el Top-K. Escribe el prompt de sistema y la función de respuesta para Qwen3 por Ollama (tengo 16 GB de RAM), con una variable de entorno para cambiar de modelo.
+    | Mi RAG ya recupera el Top-K. Escribe el prompt de sistema y la función de
+    | respuesta para Qwen3 por Ollama (tengo 16 GB de RAM), con una variable de entorno
+    | para cambiar de modelo.
 
-> Necesito saber qué estrategia de chunking recupera mejor. Propón 20 preguntas con criterio de acierto automático (género, polaridad o palabras clave) y calcula precision@K y hit@K por estrategia.
+    | Necesito saber qué estrategia de chunking recupera mejor. Propón 20 preguntas con
+    | criterio de acierto automático (género, polaridad o palabras clave) y calcula
+    | precision@K y hit@K por estrategia.
 
-> Qué tanto porcentaje tiene que haber en las tablas de evaluación del RAG para ver si eso puede llegar o no a afectar a la hora de realizar el chatbot.
+    | Qué tanto porcentaje tiene que haber en las tablas de evaluación del RAG para ver
+    | si eso puede llegar o no a afectar a la hora de realizar el chatbot.
 
-### 8.4 Cómo se validó cada respuesta
+8.4 Cómo se validó cada respuesta
+---------------------------------
 
-- Se probó cada cosa que recomendó la herramienta.
-- Se revisaron a mano los resultados.
-- Se leyeron las respuestas de Qwen3 a cuatro preguntas.
-- Se detectó que el razonamiento del modelo aparecía en la respuesta y se corrigió la función que lo limpia.
+  - Se probó cada cosa que recomendó la herramienta.
+  - Se revisaron a mano los resultados.
+  - Se leyeron las respuestas de Qwen3 a cuatro preguntas.
+  - Se detectó que el razonamiento del modelo aparecía en la respuesta y se corrigió la
+    función que lo limpia.
 
-### 8.5 Lo que no se delegó
+8.5 Lo que no se delegó
+-----------------------
 
-- Qué resultados incluir en el informe y cómo interpretarlos.
-- No filtrar las reseñas por longitud en la base de datos.
-- Qué gráficos usar a la hora de realizar el EDA al corpus.
+  - Qué resultados incluir en el informe y cómo interpretarlos.
+  - No filtrar las reseñas por longitud en la base de datos.
+  - Qué gráficos usar a la hora de realizar el EDA al corpus.
 
-## 9. Proyecto 3 · Persona 3: Chatbot Butaca
+========================================================================================
+9. PROYECTO 3 · PERSONA 3: CHATBOT BUTACA
+========================================================================================
 
-**Butaca — Chatbot de reseñas cinematográficas**
+Butaca — Chatbot de reseñas cinematográficas
 
-### 9.1 Herramientas utilizadas
+9.1 Herramientas utilizadas
+---------------------------
 
-Durante el desarrollo del proyecto se utilizaron herramientas de inteligencia artificial generativa, principalmente ChatGPT y Claude, como apoyo técnico y académico en las diferentes etapas de implementación.
+Durante el desarrollo del proyecto se utilizaron herramientas de inteligencia artificial
+generativa, principalmente ChatGPT y Claude, como apoyo técnico y académico en las
+diferentes etapas de implementación.
 
-Estas herramientas facilitaron la comprensión de conceptos, la revisión de código, la identificación de errores, la generación de propuestas de mejora y la documentación de los resultados.
+Estas herramientas facilitaron la comprensión de conceptos, la revisión de código, la
+identificación de errores, la generación de propuestas de mejora y la documentación de
+los resultados.
 
-### 9.2 Aplicaciones de la IA durante el desarrollo
+9.2 Aplicaciones de la IA durante el desarrollo
+-----------------------------------------------
 
 La inteligencia artificial se utilizó como apoyo en las siguientes actividades:
 
-- Orientación sobre la arquitectura e integración de los componentes del chatbot.
-- Asistencia en la implementación y revisión del sistema RAG.
-- Revisión de instrucciones y restricciones del modelo generativo.
-- Identificación y resolución de errores relacionados con las dependencias, Ollama y Jupyter Notebook.
-- Propuestas de mejora para la interfaz de usuario.
-- Diseño de escenarios de evaluación del chatbot.
-- Apoyo en la interpretación de resultados y elaboración de documentación técnica.
+  - Orientación sobre la arquitectura e integración de los componentes del chatbot.
+  - Asistencia en la implementación y revisión del sistema RAG.
+  - Revisión de instrucciones y restricciones del modelo generativo.
+  - Identificación y resolución de errores relacionados con las dependencias, Ollama y
+    Jupyter Notebook.
+  - Propuestas de mejora para la interfaz de usuario.
+  - Diseño de escenarios de evaluación del chatbot.
+  - Apoyo en la interpretación de resultados y elaboración de documentación técnica.
 
-### 9.3 Ejemplos de prompts utilizados
+9.3 Ejemplos de prompts utilizados
+----------------------------------
 
-Los siguientes ejemplos representan consultas realizadas durante el desarrollo del proyecto, reconstruidas a partir de las situaciones trabajadas.
+Los siguientes ejemplos representan consultas realizadas durante el desarrollo del
+proyecto, reconstruidas a partir de las situaciones trabajadas.
 
-| Prompt | Propósito | Validación realizada |
-|---|---|---|
-| ¿Cómo podemos evitar que el chatbot responda preguntas que no estén relacionadas con películas, series o reseñas? | Delimitar el dominio del chatbot. | Se realizaron consultas ajenas al contexto cinematográfico para verificar las restricciones. |
-| ¿Cómo podemos evitar que el chatbot cambie de rol cuando el usuario se lo solicita? | Mantener la identidad y funcionalidad del asistente. | Se probaron instrucciones que intentaban modificar el comportamiento del chatbot. |
-| ¿Cómo podemos hacer que las recomendaciones correspondan al género solicitado y estén respaldadas por las reseñas recuperadas? | Mejorar la pertinencia y fundamentación de las respuestas. | Se realizaron pruebas con diferentes géneros cinematográficos y se revisaron las fuentes recuperadas. |
-| ¿Cómo podemos limitar las respuestas del chatbot a español e inglés y evitar que revele spoilers? | Establecer restricciones de idioma y contenido. | Se realizaron consultas en distintos idiomas y solicitudes explícitas de desenlaces. |
-| ¿Cómo podemos comparar el comportamiento del chatbot con RAG y sin RAG? | Evaluar el aporte de la recuperación de información. | Se ejecutaron 14 conversaciones en ambas modalidades, correspondientes a 30 turnos evaluados en total. |
-| ¿Por qué Ollama indica que el modelo configurado no está disponible? | Resolver problemas de configuración del entorno local. | Se verificaron los modelos instalados y se ajustó la configuración a `qwen3:1.7b`. |
+  * ¿Cómo podemos evitar que el chatbot responda preguntas que no estén relacionadas con películas, series o reseñas?
+      Propósito: Delimitar el dominio del chatbot.
+      Validación realizada: Se realizaron consultas ajenas al contexto cinematográfico
+        para verificar las restricciones.
 
-### 9.4 Validación de las propuestas generadas por IA
+  * ¿Cómo podemos evitar que el chatbot cambie de rol cuando el usuario se lo solicita?
+      Propósito: Mantener la identidad y funcionalidad del asistente.
+      Validación realizada: Se probaron instrucciones que intentaban modificar el
+        comportamiento del chatbot.
 
-Las propuestas y fragmentos de código generados mediante inteligencia artificial fueron sometidos a pruebas en el entorno local del proyecto.
+  * ¿Cómo podemos hacer que las recomendaciones correspondan al género solicitado y estén respaldadas por las reseñas recuperadas?
+      Propósito: Mejorar la pertinencia y fundamentación de las respuestas.
+      Validación realizada: Se realizaron pruebas con diferentes géneros
+        cinematográficos y se revisaron las fuentes recuperadas.
+
+  * ¿Cómo podemos limitar las respuestas del chatbot a español e inglés y evitar que revele spoilers?
+      Propósito: Establecer restricciones de idioma y contenido.
+      Validación realizada: Se realizaron consultas en distintos idiomas y solicitudes
+        explícitas de desenlaces.
+
+  * ¿Cómo podemos comparar el comportamiento del chatbot con RAG y sin RAG?
+      Propósito: Evaluar el aporte de la recuperación de información.
+      Validación realizada: Se ejecutaron 14 conversaciones en ambas modalidades,
+        correspondientes a 30 turnos evaluados en total.
+
+  * ¿Por qué Ollama indica que el modelo configurado no está disponible?
+      Propósito: Resolver problemas de configuración del entorno local.
+      Validación realizada: Se verificaron los modelos instalados y se ajustó la
+        configuración a qwen3:1.7b.
+
+9.4 Validación de las propuestas generadas por IA
+-------------------------------------------------
+
+Las propuestas y fragmentos de código generados mediante inteligencia artificial fueron
+sometidos a pruebas en el entorno local del proyecto.
 
 La validación incluyó:
 
-- Ejecución de los notebooks correspondientes.
-- Comprobación del funcionamiento de la aplicación web.
-- Verificación de la conexión con Ollama.
-- Revisión de las respuestas y sus fuentes.
-- Evaluación de la continuidad conversacional.
-- Pruebas de restricciones de dominio, idioma, identidad y spoilers.
-- Comparación de las respuestas con y sin recuperación de información.
+  - Ejecución de los notebooks correspondientes.
+  - Comprobación del funcionamiento de la aplicación web.
+  - Verificación de la conexión con Ollama.
+  - Revisión de las respuestas y sus fuentes.
+  - Evaluación de la continuidad conversacional.
+  - Pruebas de restricciones de dominio, idioma, identidad y spoilers.
+  - Comparación de las respuestas con y sin recuperación de información.
 
-Durante estas pruebas se identificaron respuestas imprecisas, recomendaciones poco pertinentes y dificultades en la interpretación de algunas reseñas. Esto permitió reconocer que las propuestas generadas por IA no siempre eran correctas y requerían revisión, ajustes y validación.
+Durante estas pruebas se identificaron respuestas imprecisas, recomendaciones poco
+pertinentes y dificultades en la interpretación de algunas reseñas. Esto permitió
+reconocer que las propuestas generadas por IA no siempre eran correctas y requerían
+revisión, ajustes y validación.
 
-### 9.5 Decisiones y participación humana
+9.5 Decisiones y participación humana
+-------------------------------------
 
-La participación humana fue fundamental durante el desarrollo, especialmente en la definición de los objetivos, la selección de funcionalidades, la ejecución de pruebas y la evaluación del comportamiento del sistema.
+La participación humana fue fundamental durante el desarrollo, especialmente en la
+definición de los objetivos, la selección de funcionalidades, la ejecución de pruebas y
+la evaluación del comportamiento del sistema.
 
 Entre las principales decisiones se encuentran:
 
-- Mantener el chatbot especializado en películas, series y reseñas cinematográficas.
-- Restringir los idiomas permitidos a español e inglés.
-- Evitar la revelación de spoilers.
-- Utilizar reseñas del corpus como fundamento de las respuestas.
-- Comparar el comportamiento del modelo con y sin RAG.
-- Utilizar un modelo generativo compatible con los recursos disponibles en el entorno local.
-- Conservar una versión funcional del chatbot, documentando las limitaciones identificadas.
+  - Mantener el chatbot especializado en películas, series y reseñas cinematográficas.
+  - Restringir los idiomas permitidos a español e inglés.
+  - Evitar la revelación de spoilers.
+  - Utilizar reseñas del corpus como fundamento de las respuestas.
+  - Comparar el comportamiento del modelo con y sin RAG.
+  - Utilizar un modelo generativo compatible con los recursos disponibles en el entorno
+    local.
+  - Conservar una versión funcional del chatbot, documentando las limitaciones
+    identificadas.
 
-Las sugerencias de la inteligencia artificial fueron consideradas como propuestas de apoyo, mientras que su incorporación al proyecto estuvo condicionada por los resultados de las pruebas y los requerimientos establecidos.
+Las sugerencias de la inteligencia artificial fueron consideradas como propuestas de
+apoyo, mientras que su incorporación al proyecto estuvo condicionada por los resultados
+de las pruebas y los requerimientos establecidos.
 
-### 9.6 Reflexión sobre el uso de inteligencia artificial
+9.6 Reflexión sobre el uso de inteligencia artificial
+-----------------------------------------------------
 
-El uso de inteligencia artificial permitió agilizar el desarrollo del proyecto, facilitar la resolución de problemas técnicos y reforzar la comprensión de conceptos relacionados con el procesamiento del lenguaje natural, los modelos generativos y la recuperación semántica.
+El uso de inteligencia artificial permitió agilizar el desarrollo del proyecto,
+facilitar la resolución de problemas técnicos y reforzar la comprensión de conceptos
+relacionados con el procesamiento del lenguaje natural, los modelos generativos y la
+recuperación semántica.
 
-Sin embargo, durante el desarrollo también se evidenció que estas herramientas pueden generar código incompatible, interpretaciones incorrectas o información que no corresponde al contexto solicitado.
+Sin embargo, durante el desarrollo también se evidenció que estas herramientas pueden
+generar código incompatible, interpretaciones incorrectas o información que no
+corresponde al contexto solicitado.
 
-Por esta razón, fue necesario mantener una actitud crítica frente a las respuestas generadas, realizar pruebas y verificar los resultados antes de incorporar las propuestas al sistema.
+Por esta razón, fue necesario mantener una actitud crítica frente a las respuestas
+generadas, realizar pruebas y verificar los resultados antes de incorporar las
+propuestas al sistema.
 
-La experiencia permitió comprender que la inteligencia artificial representa una herramienta de apoyo para el desarrollo de soluciones tecnológicas, pero que la supervisión humana, el criterio técnico y la validación experimental continúan siendo elementos indispensables para garantizar su calidad.
+La experiencia permitió comprender que la inteligencia artificial representa una
+herramienta de apoyo para el desarrollo de soluciones tecnológicas, pero que la
+supervisión humana, el criterio técnico y la validación experimental continúan siendo
+elementos indispensables para garantizar su calidad.
 
-### 9.7 Declaración de uso responsable
+9.7 Declaración de uso responsable
+----------------------------------
 
-Se reconoce el uso de herramientas de inteligencia artificial generativa como apoyo durante la implementación, depuración, evaluación y documentación del proyecto.
+Se reconoce el uso de herramientas de inteligencia artificial generativa como apoyo
+durante la implementación, depuración, evaluación y documentación del proyecto.
 
-Los resultados experimentales reportados corresponden a las ejecuciones realizadas en el entorno del proyecto. La responsabilidad sobre la revisión, integración, validación y presentación final del sistema corresponde a los integrantes del equipo.
+Los resultados experimentales reportados corresponden a las ejecuciones realizadas en el
+entorno del proyecto. La responsabilidad sobre la revisión, integración, validación y
+presentación final del sistema corresponde a los integrantes del equipo.
 
----
-
-<div align="center">
-<sub>Herramienta utilizada como apoyo, no como sustituto · Todos los resultados fueron ejecutados y verificados por el equipo</sub>
-</div>
+========================================================================================
+                  Herramienta utilizada como apoyo, no como sustituto.                  
+          Todos los resultados fueron ejecutados y verificados por el equipo.           
+========================================================================================

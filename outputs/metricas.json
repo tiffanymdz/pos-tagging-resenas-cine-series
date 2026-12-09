@@ -1,0 +1,487 @@
+{
+  "clasificador": {
+    "modelo": {
+      "base": "dccuchile/distilbert-base-spanish-uncased",
+      "max_tokens": 512,
+      "epocas": 3,
+      "semilla": 42,
+      "etiquetas": [
+        "negativa",
+        "intermedia",
+        "positiva"
+      ],
+      "ruta": "models/clasificador_polaridad"
+    },
+    "dataset": {
+      "total": 16857,
+      "informe_limpieza": {
+        "total_csv": 17099,
+        "sin_letras": 10,
+        "menos_de_5_palabras": 181,
+        "etiquetas_inconsistentes": 0,
+        "duplicados_eliminados": 51,
+        "duplicados_con_etiqueta_conflictiva": 0,
+        "dataset_final": 16857
+      },
+      "particion": {
+        "train": 11806,
+        "val": 2488,
+        "test": 2563
+      },
+      "proporciones": {
+        "train": 0.7004,
+        "val": 0.1476,
+        "test": 0.152
+      },
+      "sin_fuga": true,
+      "criterio_fuga": "agrupado por película + sin textos duplicados"
+    },
+    "finetuned": {
+      "global": {
+        "accuracy": 0.7877487319547405,
+        "f1_macro": 0.695720227701839,
+        "f1_weighted": 0.7955548787137059,
+        "por_clase": {
+          "negativa": {
+            "precision": 0.7392086330935251,
+            "recall": 0.7597042513863216,
+            "f1-score": 0.7493163172288059,
+            "support": 541.0
+          },
+          "intermedia": {
+            "precision": 0.4095022624434389,
+            "recall": 0.5127478753541076,
+            "f1-score": 0.45534591194968554,
+            "support": 353.0
+          },
+          "positiva": {
+            "precision": 0.9118210862619809,
+            "recall": 0.8550029958058718,
+            "f1-score": 0.8824984539270253,
+            "support": 1669.0
+          }
+        },
+        "matriz_confusion": [
+          [
+            411,
+            87,
+            43
+          ],
+          [
+            77,
+            181,
+            95
+          ],
+          [
+            68,
+            174,
+            1427
+          ]
+        ],
+        "n": 2563
+      },
+      "por_origen": {
+        "nativo": {
+          "accuracy": 0.7982989064398542,
+          "f1_macro": 0.7168314943057269,
+          "f1_weighted": 0.8042404987610587,
+          "por_clase": {
+            "negativa": {
+              "precision": 0.754950495049505,
+              "recall": 0.8133333333333334,
+              "f1-score": 0.7830551989730423,
+              "support": 375.0
+            },
+            "intermedia": {
+              "precision": 0.4460431654676259,
+              "recall": 0.5232067510548524,
+              "f1-score": 0.4815533980582524,
+              "support": 237.0
+            },
+            "positiva": {
+              "precision": 0.9180497925311203,
+              "recall": 0.8558994197292069,
+              "f1-score": 0.8858858858858859,
+              "support": 1034.0
+            }
+          },
+          "matriz_confusion": [
+            [
+              305,
+              51,
+              19
+            ],
+            [
+              53,
+              124,
+              60
+            ],
+            [
+              46,
+              103,
+              885
+            ]
+          ],
+          "n": 1646
+        },
+        "traducido": {
+          "accuracy": 0.7688113413304253,
+          "f1_macro": 0.6502773925104023,
+          "f1_weighted": 0.7795034058980443,
+          "por_clase": {
+            "negativa": {
+              "precision": 0.6973684210526315,
+              "recall": 0.6385542168674698,
+              "f1-score": 0.6666666666666666,
+              "support": 166.0
+            },
+            "intermedia": {
+              "precision": 0.3475609756097561,
+              "recall": 0.49137931034482757,
+              "f1-score": 0.40714285714285714,
+              "support": 116.0
+            },
+            "positiva": {
+              "precision": 0.9018302828618968,
+              "recall": 0.8535433070866142,
+              "f1-score": 0.8770226537216829,
+              "support": 635.0
+            }
+          },
+          "matriz_confusion": [
+            [
+              106,
+              36,
+              24
+            ],
+            [
+              24,
+              57,
+              35
+            ],
+            [
+              22,
+              71,
+              542
+            ]
+          ],
+          "n": 917
+        }
+      }
+    },
+    "zero_shot": {
+      "modelo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+      "global": {
+        "accuracy": 0.6250487709715178,
+        "f1_macro": 0.5657163185273943,
+        "f1_weighted": 0.6684504576097938,
+        "por_clase": {
+          "negativa": {
+            "precision": 0.6980728051391863,
+            "recall": 0.6025878003696857,
+            "f1-score": 0.6468253968253969,
+            "support": 541.0
+          },
+          "intermedia": {
+            "precision": 0.2091121495327103,
+            "recall": 0.5070821529745042,
+            "f1-score": 0.2961124896608768,
+            "support": 353.0
+          },
+          "positiva": {
+            "precision": 0.8846774193548387,
+            "recall": 0.6572798082684242,
+            "f1-score": 0.7542110690959093,
+            "support": 1669.0
+          }
+        },
+        "matriz_confusion": [
+          [
+            326,
+            188,
+            27
+          ],
+          [
+            58,
+            179,
+            116
+          ],
+          [
+            83,
+            489,
+            1097
+          ]
+        ],
+        "n": 2563
+      },
+      "por_origen": {
+        "nativo": {
+          "accuracy": 0.660996354799514,
+          "f1_macro": 0.5956908172461369,
+          "f1_weighted": 0.6962095636558369,
+          "por_clase": {
+            "negativa": {
+              "precision": 0.7515923566878981,
+              "recall": 0.6293333333333333,
+              "f1-score": 0.6850507982583455,
+              "support": 375.0
+            },
+            "intermedia": {
+              "precision": 0.23232323232323232,
+              "recall": 0.48523206751054854,
+              "f1-score": 0.31420765027322406,
+              "support": 237.0
+            },
+            "positiva": {
+              "precision": 0.8805256869772998,
+              "recall": 0.7127659574468085,
+              "f1-score": 0.7878140032068413,
+              "support": 1034.0
+            }
+          },
+          "matriz_confusion": [
+            [
+              236,
+              122,
+              17
+            ],
+            [
+              39,
+              115,
+              83
+            ],
+            [
+              39,
+              258,
+              737
+            ]
+          ],
+          "n": 1646
+        },
+        "traducido": {
+          "accuracy": 0.5605234460196292,
+          "f1_macro": 0.508749585631583,
+          "f1_weighted": 0.616420961770983,
+          "por_clase": {
+            "negativa": {
+              "precision": 0.5882352941176471,
+              "recall": 0.5421686746987951,
+              "f1-score": 0.5642633228840125,
+              "support": 166.0
+            },
+            "intermedia": {
+              "precision": 0.1772853185595568,
+              "recall": 0.5517241379310345,
+              "f1-score": 0.26834381551362685,
+              "support": 116.0
+            },
+            "positiva": {
+              "precision": 0.8933002481389578,
+              "recall": 0.5669291338582677,
+              "f1-score": 0.6936416184971098,
+              "support": 635.0
+            }
+          },
+          "matriz_confusion": [
+            [
+              90,
+              66,
+              10
+            ],
+            [
+              19,
+              64,
+              33
+            ],
+            [
+              44,
+              231,
+              360
+            ]
+          ],
+          "n": 917
+        }
+      },
+      "qwen3_ollama_submuestra": null
+    },
+    "baseline_proyecto2": {
+      "descripcion": "TF-IDF(10k) + LogReg balanced, reentrenado en la misma partición",
+      "global": {
+        "accuracy": 0.723371049551307,
+        "f1_macro": 0.6491662645344803,
+        "f1_weighted": 0.7401921279752512,
+        "por_clase": {
+          "negativa": {
+            "precision": 0.6683848797250859,
+            "recall": 0.7190388170055453,
+            "f1-score": 0.692787177203918,
+            "support": 541.0
+          },
+          "intermedia": {
+            "precision": 0.35346358792184723,
+            "recall": 0.5637393767705382,
+            "f1-score": 0.4344978165938865,
+            "support": 353.0
+          },
+          "positiva": {
+            "precision": 0.8928067700987306,
+            "recall": 0.7585380467345716,
+            "f1-score": 0.8202137998056366,
+            "support": 1669.0
+          }
+        },
+        "matriz_confusion": [
+          [
+            389,
+            96,
+            56
+          ],
+          [
+            58,
+            199,
+            96
+          ],
+          [
+            135,
+            268,
+            1266
+          ]
+        ],
+        "n": 2563
+      },
+      "por_origen": {
+        "nativo": {
+          "accuracy": 0.7284325637910085,
+          "f1_macro": 0.6596781072207,
+          "f1_weighted": 0.7421356749550905,
+          "por_clase": {
+            "negativa": {
+              "precision": 0.6957605985037406,
+              "recall": 0.744,
+              "f1-score": 0.7190721649484536,
+              "support": 375.0
+            },
+            "intermedia": {
+              "precision": 0.36962750716332377,
+              "recall": 0.5443037974683544,
+              "f1-score": 0.4402730375426621,
+              "support": 237.0
+            },
+            "positiva": {
+              "precision": 0.8828125,
+              "recall": 0.7649903288201161,
+              "f1-score": 0.8196891191709844,
+              "support": 1034.0
+            }
+          },
+          "matriz_confusion": [
+            [
+              279,
+              63,
+              33
+            ],
+            [
+              36,
+              129,
+              72
+            ],
+            [
+              86,
+              157,
+              791
+            ]
+          ],
+          "n": 1646
+        },
+        "traducido": {
+          "accuracy": 0.7142857142857143,
+          "f1_macro": 0.6264457370891332,
+          "f1_weighted": 0.7370213825550181,
+          "por_clase": {
+            "negativa": {
+              "precision": 0.6077348066298343,
+              "recall": 0.6626506024096386,
+              "f1-score": 0.6340057636887608,
+              "support": 166.0
+            },
+            "intermedia": {
+              "precision": 0.32710280373831774,
+              "recall": 0.603448275862069,
+              "f1-score": 0.42424242424242425,
+              "support": 116.0
+            },
+            "positiva": {
+              "precision": 0.9099616858237548,
+              "recall": 0.7480314960629921,
+              "f1-score": 0.8210890233362144,
+              "support": 635.0
+            }
+          },
+          "matriz_confusion": [
+            [
+              110,
+              33,
+              23
+            ],
+            [
+              22,
+              70,
+              24
+            ],
+            [
+              49,
+              111,
+              475
+            ]
+          ],
+          "n": 917
+        }
+      },
+      "reportado_proyecto2": {
+        "TF-IDF": {
+          "accuracy": 0.7652,
+          "f1_macro": 0.6618
+        },
+        "BoW": {
+          "accuracy": 0.7724,
+          "f1_macro": 0.6376
+        },
+        "BETO (CLS + LogReg)": {
+          "accuracy": 0.688,
+          "f1_macro": 0.5909
+        },
+        "Word2Vec Skip-Gram": {
+          "accuracy": 0.6435,
+          "f1_macro": 0.5663
+        },
+        "Word2Vec CBOW": {
+          "accuracy": 0.633,
+          "f1_macro": 0.5513
+        }
+      }
+    },
+    "tabla_comparativa": [
+      {
+        "modelo": "Zero-Shot NLI",
+        "accuracy": 0.625,
+        "f1_macro": 0.5657,
+        "f1_macro_nativo": 0.5957,
+        "f1_macro_traducido": 0.5087
+      },
+      {
+        "modelo": "TF-IDF + LogReg (P2, misma partición)",
+        "accuracy": 0.7234,
+        "f1_macro": 0.6492,
+        "f1_macro_nativo": 0.6597,
+        "f1_macro_traducido": 0.6264
+      },
+      {
+        "modelo": "DistilBETO fine-tuned",
+        "accuracy": 0.7877,
+        "f1_macro": 0.6957,
+        "f1_macro_nativo": 0.7168,
+        "f1_macro_traducido": 0.6503
+      }
+    ]
+  }
+}

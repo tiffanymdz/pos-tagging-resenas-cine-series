@@ -1,0 +1,4 @@
+modelo,accuracy,f1_macro,f1_macro_nativo,f1_macro_traducido
+Zero-Shot NLI,0.625,0.5657,0.5957,0.5087
+"TF-IDF + LogReg (P2, misma partición)",0.7234,0.6492,0.6597,0.6264
+DistilBETO fine-tuned,0.7877,0.6957,0.7168,0.6503
